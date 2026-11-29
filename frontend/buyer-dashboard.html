@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E%F0%9F%8C%B1%3C/text%3E%3C/svg%3E" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AgroConnect — Buyer Dashboard</title>
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/portal.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="logo"><div class="logo-icon">🌱</div><span>AgroConnect</span></a>
+      <div class="nav-right"><a href="index.html" class="nav-link-plain">Home</a><button class="btn-logout" id="logoutBtn">Logout</button></div>
+    </div>
+  </header>
+
+  <section class="portal-banner">
+    <div class="container portal-banner-inner">
+      <div>
+        <h1 style="font-size:1.7rem;"><span id="bName">Buyer</span><span id="statusPill" class="status-pill status-pending">…</span></h1>
+        <p class="banner-sub" id="bSub"></p>
+      </div>
+      <div class="stats-row">
+        <div class="stat-box"><span>Open demands</span><strong id="sDemands">0</strong></div>
+        <div class="stat-box"><span>Offers to review</span><strong id="sOffers">0</strong></div>
+        <div class="stat-box"><span>Active orders</span><strong id="sOrders">0</strong></div>
+        <div class="stat-box"><span>Rating</span><strong id="sRating">—</strong></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="container workspace-shell">
+    <aside class="left-nav">
+      <div class="left-nav-title">Buyer Menu</div>
+      <button class="nav-tab-btn" data-tab="marketplace"><span>Marketplace</span><span class="nav-count" id="cMarket">0</span></button>
+      <button class="nav-tab-btn" data-tab="orders"><span>My Orders &amp; Quotes</span><span class="nav-count" id="cOrders">0</span></button>
+      <button class="nav-tab-btn" data-tab="post"><span>Post Demand</span></button>
+      <button class="nav-tab-btn" data-tab="demands"><span>Published Demands</span><span class="nav-count" id="cDemands">0</span></button>
+      <button class="nav-tab-btn" data-tab="offers"><span>Farmer Offers</span><span class="nav-count" id="cOffers">0</span></button>
+      <button class="nav-tab-btn" data-tab="profile"><span>Profile</span></button>
+    </aside>
+
+    <main>
+      <div id="verifyNotice" class="notice-banner" data-pending="Your verification document is awaiting admin review. You can browse the marketplace, keep a wishlist and cart, and edit your profile. Ordering, negotiating and publishing demands unlock once you are approved."></div>
+
+      <!-- ===== Marketplace ===== -->
+      <section id="tab-marketplace" class="tab-panel">
+        <div class="mkt-subbar">
+          <div class="section-header" style="text-align:left; margin:0;"><h2>Farmer Produce Marketplace</h2><p>Compare farmer stock, view ratings, then order, negotiate, request a bulk quote or schedule a purchase.</p></div>
+          <div class="mkt-pill-group">
+            <button class="mkt-pill" id="wishBtn">♥ Wishlist (<span id="wishCount">0</span>)</button>
+            <button class="mkt-pill" id="cartBtn">🛒 Cart (<span id="cartCount">0</span>)</button>
+            <button class="mkt-pill" data-goto="orders">Orders &amp; quotes →</button>
+          </div>
+        </div>
+
+        <div class="drawer" id="wishDrawer"><div class="flex between"><strong>My wishlist</strong><button class="link-btn small" data-action="closeDrawer" data-id="wishDrawer">Close</button></div><div id="wishBody"></div></div>
+        <div class="drawer" id="cartDrawer"><div class="flex between"><strong>My cart</strong><button class="link-btn small" data-action="closeDrawer" data-id="cartDrawer">Close</button></div><div id="cartBody"></div></div>
+
+        <div class="panel-card">
+          <div class="grid-4">
+            <div class="form-group"><label for="fQ">Search crop / quality</label><input id="fQ" placeholder="e.g. Wheat, Tomato" /></div>
+            <div class="form-group"><label for="fCategory">Category</label><select id="fCategory"></select></div>
+            <div class="form-group"><label for="fGrade">Quality grade</label><select id="fGrade"></select></div>
+            <div class="form-group"><label for="fScope">Region</label><select id="fScope"><option value="">Anywhere</option><option value="district">My district</option><option value="state">My state</option></select></div>
+            <div class="form-group"><label for="fMin">Min price (₹)</label><input id="fMin" type="number" min="0" /></div>
+            <div class="form-group"><label for="fMax">Max price (₹)</label><input id="fMax" type="number" min="0" /></div>
+            <div class="form-group"><label for="fLoc">Farmer location</label><input id="fLoc" placeholder="village / district / state" /></div>
+            <div class="form-group"><label for="fStock">Min stock (Kg equiv.)</label><input id="fStock" type="number" min="0" /></div>
+          </div>
+          <div class="flex between flex-wrap">
+            <div class="flex"><label for="fSort" class="small strong">Sort</label>
+              <select id="fSort" class="search-input" style="border-radius:10px;"><option value="">Newest</option><option value="priceAsc">Price: low → high</option><option value="priceDesc">Price: high → low</option></select></div>
+            <div class="flex"><span class="muted small" id="mktCount"></span><button class="btn btn-outline btn-sm" id="fReset" style="width:auto;">Reset filters</button></div>
+          </div>
+        </div>
+        <div class="compare-box" id="compareBox"></div>
+        <div id="catalog" class="catalog-grid"></div>
+      </section>
+
+      <!-- ===== Orders ===== -->
+      <section id="tab-orders" class="tab-panel">
+        <div class="section-header" style="text-align:left; margin-bottom:14px;"><h2>My Orders &amp; Quotes</h2><p>Track every purchase, re-order, and rate farmers after delivery.</p></div>
+        <div class="subtabs" id="orderSubtabs">
+          <button class="subtab-btn active" data-sub="orders">Orders <span id="subOrders"></span></button>
+          <button class="subtab-btn" data-sub="quotes">Negotiations &amp; quotes <span id="subQuotes"></span></button>
+        </div>
+        <div id="orderList" class="list"></div>
+      </section>
+
+      <!-- ===== Post demand ===== -->
+      <section id="tab-post" class="tab-panel">
+        <div class="panel-card">
+          <div class="section-header" style="text-align:left; margin-bottom:14px;"><h2>Publish a Crop Demand</h2><p>Farmers see this and send you offers. Add the mandi rate so offers can be compared fairly.</p></div>
+          <div id="postAlert" class="alert-msg"></div>
+          <form id="postForm">
+            <div class="grid-3">
+              <div class="form-group"><label for="dCrop">Crop name *</label><input id="dCrop" maxlength="80" placeholder="e.g. Sharbati Wheat" required /></div>
+              <div class="form-group"><label for="dSpecs">Grade / quality specs *</label><input id="dSpecs" maxlength="200" placeholder="e.g. Grade A, moisture < 11%" required /></div>
+              <div class="form-group"><label for="dUnit">Unit *</label><select id="dUnit"><option selected>Tonnes</option><option>Quintals</option><option>Kg</option></select></div>
+              <div class="form-group"><label for="dQty">Target quantity *</label><input id="dQty" type="number" min="0.01" step="0.01" required /></div>
+              <div class="form-group"><label for="dPrice">Your offered rate (₹ per unit) *</label><input id="dPrice" type="number" min="0.01" step="0.01" required /></div>
+              <div class="form-group"><label for="dMandi">Mandi reference rate (₹ per unit) *</label><input id="dMandi" type="number" min="0.01" step="0.01" required /></div>
+              <div class="form-group"><label for="dDate">Required by</label><input id="dDate" type="date" /></div>
+            </div>
+            <div class="hint" id="dDiff"></div>
+            <button type="submit" class="btn btn-primary btn-sm mt12" id="postBtn">Publish demand</button>
+          </form>
+        </div>
+      </section>
+
+      <!-- ===== Published demands ===== -->
+      <section id="tab-demands" class="tab-panel">
+        <div class="section-header" style="text-align:left; margin-bottom:14px;"><h2>My Published Demands</h2></div>
+        <div id="demandList" class="list"></div>
+      </section>
+
+      <!-- ===== Offers ===== -->
+      <section id="tab-offers" class="tab-panel">
+        <div class="section-header" style="text-align:left; margin-bottom:14px;"><h2>Farmer Offers on My Demands</h2></div>
+        <div class="filter-row">
+          <span class="filter-label">Show</span>
+          <button class="filter-btn active" data-of="">All</button>
+          <button class="filter-btn" data-of="SUBMITTED">Pending</button>
+          <button class="filter-btn" data-of="ACCEPTED">Accepted</button>
+          <button class="filter-btn" data-of="REJECTED">Rejected</button>
+          <select id="offerReq" class="search-input" style="border-radius:10px;"><option value="">All demands</option></select>
+        </div>
+        <div id="offerList" class="list"></div>
+      </section>
+
+      <!-- ===== Profile ===== -->
+      <section id="tab-profile" class="tab-panel">
+        <div class="section-header" style="text-align:left; margin-bottom:14px;"><h2>Company Profile</h2></div>
+        <div class="panel-card">
+          <div id="profAlert" class="alert-msg"></div>
+          <form id="profileForm">
+            <div class="grid-2">
+              <div class="form-group"><label for="profName">Contact person</label><input id="profName" maxlength="100" required /></div>
+              <div class="form-group"><label>Email (cannot be changed)</label><input id="profEmail" disabled /></div>
+              <div class="form-group"><label for="profCompany">Company name</label><input id="profCompany" maxlength="120" required /></div>
+              <div class="form-group"><label for="profType">Business type</label><select id="profType"><option>Food Processor</option><option>Retail Chain</option><option>Exporter</option><option>Wholesaler</option></select></div>
+              <div class="form-group"><label>GSTIN (locked after verification)</label><input id="profGstin" disabled /></div>
+              <div class="form-group"><label for="profCity">City</label><input id="profCity" maxlength="80" /></div>
+              <div class="form-group"><label for="profAddressLine1">Address line</label><input id="profAddressLine1" maxlength="200" /></div>
+              <div class="form-group"><label for="profState">State</label><input id="profState" maxlength="60" /></div>
+              <div class="form-group"><label for="profPincode">Pincode</label><input id="profPincode" maxlength="6" inputmode="numeric" /></div>
+              <div class="form-group"><label for="profCountry">Country</label><input id="profCountry" maxlength="60" /></div>
+            </div>
+            <div class="form-group"><label for="profDesc">About the company</label><textarea id="profDesc" rows="2" maxlength="300"></textarea></div>
+            <h3 style="font-size:.95rem; margin:6px 0 10px;">Change password</h3>
+            <div class="grid-2">
+              <div class="form-group"><label for="profNewPwd">New password</label><input id="profNewPwd" type="password" autocomplete="new-password" placeholder="Leave blank to keep current" /></div>
+              <div class="form-group"><label for="profOtp">E-mail code</label>
+                <div class="input-with-btn"><input id="profOtp" maxlength="6" inputmode="numeric" placeholder="6-digit code" /><button type="button" class="send-code-btn" id="profSendOtpBtn">Send Code</button></div></div>
+            </div>
+            <button type="submit" class="btn btn-primary btn-sm" id="profSaveBtn">Save changes</button>
+          </form>
+        </div>
+        <div class="panel-card"><h3 style="margin-bottom:12px;">Verification document</h3><div id="kycMount"></div></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Trade modal: buy now / negotiate / bulk / schedule -->
+  <div class="modal-backdrop" id="tradeModal">
+    <div class="modal-box">
+      <h3 id="tradeTitle">Order</h3>
+      <p class="small muted" id="tradeSummary" style="margin-bottom:12px;"></p>
+      <div id="tradeAlert" class="alert-msg"></div>
+      <form id="tradeForm">
+        <div class="grid-2">
+          <div class="form-group"><label for="tQty" id="tQtyLabel">Quantity *</label><input id="tQty" type="number" min="0.01" step="0.01" required /><div class="hint" id="tQtyHint"></div></div>
+          <div class="form-group" id="tRateGroup"><label for="tRate" id="tRateLabel">Your proposed rate (₹) *</label><input id="tRate" type="number" min="0.01" step="0.01" /></div>
+          <div class="form-group" id="tDateGroup"><label for="tDate">Delivery date *</label><input id="tDate" type="date" /></div>
+        </div>
+        <div class="form-group"><label for="tNotes">Note to farmer (optional)</label><textarea id="tNotes" rows="2" maxlength="500"></textarea></div>
+        <div class="doc-meta" id="tTotal"></div>
+        <div class="modal-actions"><button type="submit" class="btn btn-primary" id="tradeSubmit">Confirm</button><button type="button" class="btn btn-outline" data-close="tradeModal">Cancel</button></div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Farmer profile modal -->
+  <div class="modal-backdrop" id="farmerModal">
+    <div class="modal-box wide"><div id="farmerBody"></div><div class="modal-actions"><button type="button" class="btn btn-outline" data-close="farmerModal">Close</button></div></div>
+  </div>
+
+  <script src="js/common.js"></script>
+  <script src="js/buyer.js"></script>
+</body>
+</html>

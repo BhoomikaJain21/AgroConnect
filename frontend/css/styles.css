@@ -1,0 +1,441 @@
+/* =========================================
+   1. DESIGN SYSTEM & COLOR VARIABLES
+   ========================================= */
+:root {
+  --agri-50: #f0fdf4;
+  --agri-100: #dcfce7;
+  --agri-200: #bbf7d0;
+  --agri-400: #4ade80;
+  --agri-500: #22c55e;
+  --agri-600: #16a34a;
+  --agri-700: #15803d;
+  --agri-800: #166534;
+  --agri-900: #14532d;
+  --agri-950: #052e16;
+
+  --earth-100: #fef3c7;
+  --earth-500: #d97706;
+  --earth-700: #b45309;
+  --earth-900: #78350f;
+
+  --slate-50: #f8fafc;
+  --slate-100: #f1f5f9;
+  --slate-200: #e2e8f0;
+  --slate-600: #475569;
+  --slate-800: #1e293b;
+  --slate-900: #0f172a;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background-color: var(--slate-50);
+  color: var(--slate-900);
+  line-height: 1.5;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* =========================================
+   2. NAVBAR & LOGIN DROPDOWN
+   ========================================= */
+.navbar {
+  background: #ffffff;
+  border-bottom: 1px solid var(--slate-200);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.nav-inner {
+  height: 68px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 800;
+  font-size: 1.35rem;
+  color: var(--agri-700);
+}
+
+.logo-icon {
+  background: var(--agri-600);
+  color: white;
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+}
+
+/* Dropdown Wrapper */
+.dropdown {
+  position: relative;
+}
+
+.dropdown-btn {
+  background: var(--agri-600);
+  color: white;
+  border: none;
+  padding: 10px 18px;
+  border-radius: 10px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: background 0.2s;
+}
+
+.dropdown-btn:hover {
+  background: var(--agri-700);
+}
+
+.dropdown-menu {
+  display: none; /* Hidden by default, toggled via JS */
+  position: absolute;
+  right: 0;
+  top: calc(100% + 8px);
+  width: 240px;
+  background: white;
+  border: 1px solid var(--slate-200);
+  border-radius: 14px;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.12);
+  padding: 8px;
+  z-index: 200;
+}
+
+.dropdown-menu.show {
+  display: block;
+}
+
+.dropdown-group-label {
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--slate-600);
+  padding: 8px 12px 4px;
+}
+
+.dropdown-item {
+  display: block;
+  padding: 9px 12px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--slate-800);
+  border-radius: 8px;
+  transition: background 0.15s;
+}
+
+.dropdown-item:hover {
+  background: var(--agri-50);
+  color: var(--agri-700);
+}
+
+.dropdown-divider {
+  height: 1px;
+  background: var(--slate-200);
+  margin: 6px 0;
+}
+
+/* =========================================
+   3. HERO SECTION
+   ========================================= */
+.hero {
+  background: linear-gradient(135deg, var(--agri-900) 0%, var(--agri-800) 55%, var(--agri-950) 100%);
+  color: white;
+  padding: 72px 0;
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 48px;
+  align-items: center;
+}
+
+.hero-pill {
+  display: inline-block;
+  background: rgba(22, 101, 52, 0.85);
+  border: 1px solid var(--agri-600);
+  color: var(--agri-200);
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 6px 14px;
+  border-radius: 999px;
+  margin-bottom: 20px;
+}
+
+.hero h1 {
+  font-size: 2.85rem;
+  font-weight: 800;
+  line-height: 1.15;
+  margin-bottom: 16px;
+}
+
+.hero h1 span {
+  color: var(--agri-400);
+}
+
+.hero p {
+  color: var(--agri-100);
+  font-size: 1.05rem;
+  margin-bottom: 28px;
+}
+
+.hero-actions {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 22px;
+  border-radius: 10px;
+  font-weight: 700;
+  font-size: 0.95rem;
+  cursor: pointer;
+  border: none;
+  transition: all 0.2s;
+}
+
+.btn-primary {
+  background: var(--agri-500);
+  color: white;
+}
+
+.btn-primary:hover {
+  background: var(--agri-600);
+}
+
+.btn-white {
+  background: white;
+  color: var(--agri-900);
+}
+
+.btn-white:hover {
+  background: var(--agri-50);
+}
+
+.btn-outline {
+  background: transparent;
+  border: 1.5px solid var(--agri-600);
+  color: var(--agri-700);
+  width: 100%;
+}
+
+.btn-outline:hover {
+  background: var(--agri-50);
+}
+
+/* Live Market Preview Card in Hero */
+.hero-card {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 18px;
+  padding: 24px;
+  backdrop-filter: blur(8px);
+}
+
+.hero-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 14px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  margin-bottom: 16px;
+  font-weight: 700;
+}
+
+.badge-verified {
+  background: var(--agri-100);
+  color: var(--agri-800);
+  font-size: 0.7rem;
+  font-weight: 800;
+  padding: 3px 10px;
+  border-radius: 999px;
+}
+
+.hero-stat-box {
+  background: rgba(5, 46, 22, 0.65);
+  border: 1px solid rgba(22, 163, 74, 0.4);
+  border-radius: 12px;
+  padding: 14px;
+  margin-bottom: 12px;
+}
+
+.progress-bar-bg {
+  width: 100%;
+  height: 10px;
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 999px;
+  overflow: hidden;
+  margin-top: 8px;
+}
+
+.progress-bar-fill {
+  height: 100%;
+  background: var(--agri-500);
+  width: 85%;
+}
+
+/* =========================================
+   4. MARKETPLACE CARDS SECTION
+   ========================================= */
+.section {
+  padding: 56px 0;
+}
+
+.section-header {
+  margin-bottom: 28px;
+}
+
+.section-header h2 {
+  font-size: 1.65rem;
+  font-weight: 800;
+  color: var(--slate-900);
+}
+
+.section-header p {
+  color: var(--slate-600);
+  font-size: 0.92rem;
+}
+
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.card {
+  background: white;
+  border: 1px solid var(--slate-200);
+  border-radius: 16px;
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.06);
+}
+
+.company-avatar {
+  width: 46px;
+  height: 46px;
+  border-radius: 12px;
+  background: var(--agri-100);
+  color: var(--agri-800);
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.price-tag {
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: var(--agri-700);
+}
+
+.mandi-box {
+  background: var(--agri-50);
+  border: 1px solid var(--agri-200);
+  border-radius: 10px;
+  padding: 10px 12px;
+  margin: 14px 0;
+  font-size: 0.8rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* =========================================
+   5. FOOTER (WITH ADMIN LOGIN AT BOTTOM)
+   ========================================= */
+.footer {
+  margin-top: auto;
+  background: var(--slate-900);
+  color: #94a3b8;
+  padding: 28px 0;
+  font-size: 0.85rem;
+}
+
+.footer-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.admin-link {
+  color: #fbbf24;
+  font-weight: 600;
+  padding: 6px 12px;
+  border: 1px solid rgba(251, 191, 36, 0.3);
+  border-radius: 8px;
+  transition: background 0.2s;
+}
+
+.admin-link:hover {
+  background: rgba(251, 191, 36, 0.12);
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .hero-grid, .grid-3 {
+    grid-template-columns: 1fr;
+  }
+}
+/* =========================================
+   6. SHARED ADDITIONS (landing + auth)
+   ========================================= */
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+:focus-visible { outline: 2px solid var(--agri-600); outline-offset: 2px; }
+.nav-actions { display: flex; align-items: center; gap: 12px; }
+.skeleton { background: linear-gradient(90deg, var(--slate-100) 25%, var(--slate-50) 37%, var(--slate-100) 63%); background-size: 400% 100%; animation: shimmer 1.3s infinite; border-radius: 16px; min-height: 190px; }
+@keyframes shimmer { 0% { background-position: 100% 50%; } 100% { background-position: 0 50%; } }
+.empty-note { grid-column: 1 / -1; text-align: center; padding: 34px 16px; color: var(--slate-600); background: white; border: 1px dashed var(--slate-200); border-radius: 16px; font-size: 0.92rem; }
+.stars { color: #d97706; font-weight: 800; font-size: 0.8rem; }
+.hero-stats { display: flex; gap: 22px; flex-wrap: wrap; margin-top: 26px; }
+.hero-stats div { font-size: 0.78rem; color: var(--agri-200); }
+.hero-stats strong { display: block; font-size: 1.5rem; color: white; }
+.grid-3 > .card { min-width: 0; overflow-wrap: anywhere; }
+.listing-thumb { width: 100%; height: 130px; object-fit: cover; border-radius: 10px; margin-bottom: 10px; background: var(--slate-100); }
+@media (max-width: 900px) { .hero h1 { font-size: 2.1rem; } .hero { padding: 48px 0; } }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }

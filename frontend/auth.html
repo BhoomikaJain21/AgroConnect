@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E%F0%9F%8C%B1%3C/text%3E%3C/svg%3E" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AgroConnect — Login &amp; Registration</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/auth.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="logo"><div class="logo-icon">🌱</div><span>AgroConnect</span></a>
+      <a href="index.html" class="nav-back-link">← Back to Home</a>
+    </div>
+  </header>
+
+  <div class="auth-wrapper">
+    <div class="auth-shell is-compact" id="authShell">
+      <aside class="auth-aside" aria-label="Onboarding overview">
+        <div>
+          <span class="auth-aside-pill">Verified Onboarding</span>
+          <h2 id="asideTitle">Direct Harvest &amp; Bulk Trade</h2>
+          <p id="asideDesc">Connect directly with verified buyers or trusted growers with transparent pricing and document verification.</p>
+          <ul class="auth-perks" id="asidePerks"></ul>
+        </div>
+        <div class="auth-aside-note">An e-mail verification code is required to register. You can log in while your document is under review; trading unlocks once the admin approves it.</div>
+      </aside>
+
+      <div class="auth-card">
+        <div class="auth-header">
+          <h2 id="authTitle" style="font-size:1.5rem; font-weight:800; margin-bottom:4px; color:var(--slate-900);">Farmer Login</h2>
+          <p id="authSubtitle" style="font-size:0.86rem; color:var(--slate-600); margin-bottom:0;">Access your direct selling portal</p>
+        </div>
+
+        <div class="role-tabs" id="publicRoleTabs">
+          <button type="button" class="role-tab active" data-role="farmer">Farmer</button>
+          <button type="button" class="role-tab" data-role="buyer">Buyer</button>
+        </div>
+        <div class="mode-switch" id="modeSwitch">
+          <button type="button" class="mode-btn active" data-mode="login">Login</button>
+          <button type="button" class="mode-btn" data-mode="register">Register</button>
+        </div>
+
+        <div id="alertBox" class="alert-msg"></div>
+
+        <form id="authForm" novalidate>
+          <div class="form-group" id="nameGroup" style="display:none;">
+            <label for="fullName">Full Name *</label>
+            <input type="text" id="fullName" maxlength="100" placeholder="e.g. Suresh Patel" autocomplete="name" />
+          </div>
+
+          <div id="buyerFields" style="display:none;">
+            <div class="form-section-label">Business Details</div>
+            <div class="form-row-2">
+              <div class="form-group"><label for="companyName">Company Name *</label><input type="text" id="companyName" maxlength="120" placeholder="e.g. Malwa Agro Foods" /></div>
+              <div class="form-group"><label for="businessType">Business Type</label>
+                <select id="businessType"><option>Food Processor</option><option>Retail Chain</option><option>Exporter</option><option>Wholesaler</option></select></div>
+            </div>
+            <div class="form-row-2">
+              <div class="form-group"><label for="gstin">GSTIN Number *</label><input type="text" id="gstin" maxlength="15" placeholder="e.g. 23AABCM1234F1Z5" style="text-transform:uppercase;" /></div>
+              <div class="form-group"><label for="buyerCity">City *</label><input type="text" id="buyerCity" maxlength="80" placeholder="e.g. Indore" /></div>
+            </div>
+            <div class="form-group"><label for="buyerDescription">About your company</label><input type="text" id="buyerDescription" maxlength="300" placeholder="e.g. Processor of wheat and pulses" /></div>
+          </div>
+
+          <div id="farmerFields" style="display:none;">
+            <div class="form-section-label">Farm &amp; Crop Profile</div>
+            <div class="form-row-2">
+              <div class="form-group"><label for="village">Village *</label><input type="text" id="village" maxlength="80" placeholder="e.g. Depalpur" /></div>
+              <div class="form-group"><label for="district">District *</label><input type="text" id="district" maxlength="80" placeholder="e.g. Indore" /></div>
+            </div>
+            <div class="form-row-2">
+              <div class="form-group"><label for="landSize">Land Size (Acres) *</label><input type="number" step="0.5" min="0.5" id="landSize" placeholder="e.g. 6.5" /></div>
+              <div class="form-group"><label for="primaryCrops">Primary Crops (comma-separated) *</label><input type="text" id="primaryCrops" placeholder="e.g. Wheat, Soybean" /></div>
+            </div>
+          </div>
+
+          <div id="addressFields" style="display:none;">
+            <div class="form-section-label">Address &amp; Location</div>
+            <div class="form-group"><label for="addressLine1">Address Line / Landmark</label><input type="text" id="addressLine1" maxlength="200" placeholder="e.g. Plot 12, Main Road / Near Mandi" /></div>
+            <div class="form-row-2">
+              <div class="form-group"><label for="state">State *</label><input type="text" id="state" maxlength="60" placeholder="e.g. Madhya Pradesh" /></div>
+              <div class="form-group"><label for="pincode">Pincode (6-digit) *</label><input type="text" id="pincode" maxlength="6" inputmode="numeric" placeholder="e.g. 452001" /></div>
+            </div>
+          </div>
+
+          <div class="doc-box" id="docVerificationBox" style="display:none;">
+            <div class="doc-box-title">📄 Verification Document (PDF, reviewed by admin)</div>
+            <div class="form-group"><label for="docType">Document Type *</label><select id="docType"></select></div>
+            <div class="form-row-2">
+              <div class="form-group" style="margin-bottom:0;"><label for="docNumber">Document / Reg. Number *</label><input type="text" id="docNumber" maxlength="60" placeholder="e.g. DOC-2026-9981" /></div>
+              <div class="form-group" style="margin-bottom:0;"><label for="docFile">Upload PDF (max 5 MB) *</label><input type="file" id="docFile" accept="application/pdf,.pdf" /></div>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="email">Email Address *</label>
+            <div class="input-with-btn">
+              <input type="email" id="email" placeholder="you@example.com" autocomplete="email" />
+              <button type="button" class="send-code-btn" id="sendCodeBtn" style="display:none;">Send Code</button>
+            </div>
+            <div class="code-status" id="codeStatus"></div>
+            <div class="devcode-note" id="devCode"></div>
+          </div>
+
+          <div class="form-group" id="codeGroup" style="display:none;">
+            <label for="verificationCode">E-mail Verification Code *</label>
+            <input type="text" id="verificationCode" maxlength="6" inputmode="numeric" placeholder="6-digit code" autocomplete="one-time-code" />
+          </div>
+
+          <div class="form-group">
+            <label for="password">Password *</label>
+            <div class="pwd-wrap">
+              <input type="password" id="password" placeholder="••••••••" autocomplete="current-password" />
+              <button type="button" class="pwd-toggle" id="pwdToggle" aria-label="Show password">Show</button>
+            </div>
+            <div class="pwd-meter" id="pwdMeter"><span></span></div>
+            <div class="code-status" id="pwdHint" style="display:none;">At least 8 characters with letters and numbers.</div>
+          </div>
+
+          <div class="forgot-row" id="forgotRow"><button type="button" class="forgot-link-btn" id="forgotBtn">Forgot password?</button></div>
+
+          <button type="submit" class="btn btn-primary auth-submit-btn" id="submitBtn" style="width:100%; margin-top:6px;">Login</button>
+        </form>
+        <div class="demo-hint" id="demoHint" style="display:none;"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="forgotModal">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="forgotTitle">
+      <button type="button" class="modal-close-btn" id="forgotClose" aria-label="Close">×</button>
+      <h3 id="forgotTitle" style="font-size:1.2rem; font-weight:800; margin-bottom:4px;">Reset Password</h3>
+      <p style="font-size:0.84rem; color:var(--slate-600); margin-bottom:14px;">We will e-mail a 6-digit code to verify it is you.</p>
+      <div id="forgotAlert" class="alert-msg"></div>
+      <div class="form-group">
+        <label for="forgotEmail">Registered Email</label>
+        <div class="input-with-btn"><input type="email" id="forgotEmail" placeholder="you@example.com" /><button type="button" class="send-code-btn" id="forgotSendBtn">Send Code</button></div>
+        <div class="devcode-note" id="forgotDevCode"></div>
+      </div>
+      <div class="form-group"><label for="forgotCode">Verification Code</label><input type="text" id="forgotCode" maxlength="6" inputmode="numeric" placeholder="6-digit code" /></div>
+      <div class="form-group"><label for="forgotPwd">New Password</label><input type="password" id="forgotPwd" placeholder="At least 8 chars, letters + numbers" autocomplete="new-password" /></div>
+      <button type="button" class="btn btn-primary" id="forgotSubmit" style="width:100%;">Update Password</button>
+    </div>
+  </div>
+
+  <script src="js/common.js"></script>
+  <script src="js/auth.js"></script>
+</body>
+</html>

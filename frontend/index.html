@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E%F0%9F%8C%B1%3C/text%3E%3C/svg%3E" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AgroConnect — Direct Farmer-to-Buyer Marketplace</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="logo"><div class="logo-icon">🌱</div><span>AgroConnect</span></a>
+      <div class="nav-actions">
+        <a href="#" id="dashLink" class="btn btn-white" style="display:none; border:1px solid var(--agri-200);">Go to Dashboard</a>
+        <div class="dropdown" id="loginDropdown">
+          <button class="dropdown-btn" id="dropdownToggle" aria-haspopup="true" aria-expanded="false"><span>Account / Login</span><span>▾</span></button>
+          <div class="dropdown-menu" id="dropdownMenu">
+            <div class="dropdown-group-label">Farmer &amp; FPO</div>
+            <a href="auth.html?role=farmer&mode=login" class="dropdown-item">Farmer Login</a>
+            <a href="auth.html?role=farmer&mode=register" class="dropdown-item">Farmer Register</a>
+            <div class="dropdown-divider"></div>
+            <div class="dropdown-group-label">Bulk Buyer / Company</div>
+            <a href="auth.html?role=buyer&mode=login" class="dropdown-item">Buyer Login</a>
+            <a href="auth.html?role=buyer&mode=register" class="dropdown-item">Buyer Register</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <span class="hero-pill">Direct Agricultural Procurement Network</span>
+        <h1>Direct Farmer Selling. <span>Verified Bulk Buyers.</span></h1>
+        <p>Sell your harvest directly to KYC-verified food processors, retail chains and exporters. Compare offers with mandi benchmarks, negotiate prices and track every order in one place.</p>
+        <div class="hero-actions">
+          <a href="auth.html?role=farmer&mode=register" class="btn btn-primary">Start Selling as Farmer</a>
+          <a href="auth.html?role=buyer&mode=register" class="btn btn-white">Register Buying Company</a>
+        </div>
+        <div class="hero-stats" id="heroStats"></div>
+      </div>
+      <div class="hero-card" id="heroCard"></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <h2>Verified Bulk Buying Companies</h2>
+        <p>Every company below has had its business documents checked by the AgroConnect admin team</p>
+      </div>
+      <div class="grid-3" id="buyersGrid"><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div></div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0;">
+    <div class="container">
+      <div class="section-header">
+        <h2>Live Crop Purchasing Requirements</h2>
+        <p>Active bulk orders open for farmer and FPO yield applications</p>
+      </div>
+      <div class="grid-3" id="reqGrid"><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div></div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0;">
+    <div class="container">
+      <div class="section-header">
+        <h2>Fresh From Verified Farmers</h2>
+        <p>Latest produce listings — log in as a buyer to order, negotiate or request a bulk quote</p>
+      </div>
+      <div class="grid-3" id="listingGrid"><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div></div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p>© 2026 AgroConnect Technologies Pvt. Ltd. Direct Farmer-to-Buyer Marketplace.</p>
+      <a href="auth.html?role=admin&mode=login" class="admin-link">🔒 Platform Admin Login</a>
+    </div>
+  </footer>
+
+  <script src="js/common.js"></script>
+  <script src="js/landing.js"></script>
+</body>
+</html>

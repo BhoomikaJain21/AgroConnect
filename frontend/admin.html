@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E%F0%9F%8C%B1%3C/text%3E%3C/svg%3E" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AgroConnect — Admin Console</title>
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/portal.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="logo"><div class="logo-icon">🌱</div><span>AgroConnect</span></a>
+      <div class="nav-right"><a href="index.html" class="nav-link-plain">Home</a><button class="btn-logout" id="logoutBtn">Logout</button></div>
+    </div>
+  </header>
+
+  <section class="portal-banner admin">
+    <div class="container portal-banner-inner">
+      <div>
+        <span class="admin-role-tag">Admin Console</span>
+        <h1 style="font-size:1.7rem;">Platform Administration</h1>
+        <p class="banner-sub" id="bannerSub">Loading…</p>
+      </div>
+      <div class="stats-row">
+        <div class="stat-box"><span>Pending</span><strong id="bPending">0</strong></div>
+        <div class="stat-box"><span>Approved</span><strong id="bApproved">0</strong></div>
+        <div class="stat-box"><span>Rejected</span><strong id="bRejected">0</strong></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="container workspace-shell">
+    <aside class="left-nav">
+      <div class="left-nav-title">Admin Menu</div>
+      <button class="nav-tab-btn" data-tab="overview"><span>Overview</span></button>
+      <button class="nav-tab-btn" data-tab="approvals"><span>Approval Requests</span><span class="nav-count hot" id="navPending">0</span></button>
+      <button class="nav-tab-btn" data-tab="profile"><span>My Profile</span></button>
+    </aside>
+
+    <main>
+      <section id="tab-overview" class="tab-panel">
+        <div class="section-header" style="text-align:left; margin-bottom:18px;"><h2>Platform Overview</h2></div>
+        <div class="kpi-grid" id="kpis"></div>
+      </section>
+
+      <section id="tab-approvals" class="tab-panel">
+        <div class="section-header" style="text-align:left; margin-bottom:14px;"><h2>Account Approval Requests</h2>
+          <p>Open each uploaded PDF, then approve the account or reject it with a reason the user will see.</p></div>
+        <div class="panel-card">
+          <div class="filter-row">
+            <span class="filter-label">Role</span>
+            <button class="filter-btn active" data-f="role" data-v="">All</button>
+            <button class="filter-btn" data-f="role" data-v="farmer">Farmers</button>
+            <button class="filter-btn" data-f="role" data-v="buyer">Buyers</button>
+          </div>
+          <div class="filter-row">
+            <span class="filter-label">Status</span>
+            <button class="filter-btn active" data-f="status" data-v="">All</button>
+            <button class="filter-btn" data-f="status" data-v="PENDING_DOC_REVIEW">Pending</button>
+            <button class="filter-btn" data-f="status" data-v="APPROVED">Approved</button>
+            <button class="filter-btn" data-f="status" data-v="REJECTED">Rejected</button>
+            <input id="searchBox" class="search-input" type="search" placeholder="Search name, e-mail, company…" />
+          </div>
+        </div>
+        <div id="accountList" class="list"></div>
+      </section>
+
+      <section id="tab-profile" class="tab-panel">
+        <div class="section-header" style="text-align:left; margin-bottom:14px;"><h2>My Profile</h2></div>
+        <div class="panel-card">
+          <div id="profAlert" class="alert-msg"></div>
+          <form id="profileForm">
+            <div class="grid-2">
+              <div class="form-group"><label for="profName">Name</label><input id="profName" maxlength="100" /></div>
+              <div class="form-group"><label>Email</label><input id="profEmail" disabled /></div>
+            </div>
+            <h3 style="font-size:.95rem; margin:6px 0 10px;">Change password</h3>
+            <div class="grid-2">
+              <div class="form-group"><label for="profNewPwd">New password</label><input id="profNewPwd" type="password" autocomplete="new-password" placeholder="Leave blank to keep current" /></div>
+              <div class="form-group"><label for="profOtp">E-mail code</label>
+                <div class="input-with-btn"><input id="profOtp" maxlength="6" inputmode="numeric" placeholder="6-digit code" /><button type="button" class="send-code-btn" id="profSendOtpBtn">Send Code</button></div></div>
+            </div>
+            <button type="submit" class="btn btn-primary btn-sm" id="profSaveBtn">Save changes</button>
+          </form>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="js/common.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E%F0%9F%8C%B1%3C/text%3E%3C/svg%3E" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AgroConnect — Farmer Dashboard</title>
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/portal.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="logo"><div class="logo-icon">🌱</div><span>AgroConnect</span></a>
+      <div class="nav-right"><a href="index.html" class="nav-link-plain">Home</a><button class="btn-logout" id="logoutBtn">Logout</button></div>
+    </div>
+  </header>
+
+  <section class="portal-banner">
+    <div class="container portal-banner-inner">
+      <div>
+        <h1 style="font-size:1.7rem;"><span id="bName">Farmer</span><span id="statusPill" class="status-pill status-pending">…</span></h1>
+        <p class="banner-sub" id="bSub"></p>
+      </div>
+      <div class="stats-row">
+        <div class="stat-box"><span>Live listings</span><strong id="sListings">0</strong></div>
+        <div class="stat-box"><span>Needs action</span><strong id="sAction">0</strong></div>
+        <div class="stat-box"><span>Earnings</span><strong id="sEarn">₹0</strong></div>
+        <div class="stat-box"><span>Rating</span><strong id="sRating">—</strong></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="container workspace-shell">
+    <aside class="left-nav">
+      <div class="left-nav-title">Farmer Menu</div>
+      <button class="nav-tab-btn" data-tab="demands"><span>Buyer Demands</span><span class="nav-count" id="cDemands">0</span></button>
+      <button class="nav-tab-btn" data-tab="produce"><span>My Produce</span><span class="nav-count" id="cProduce">0</span></button>
+      <button class="nav-tab-btn" data-tab="orders"><span>Orders &amp; Requests</span><span class="nav-count" id="cOrders">0</span></button>
+      <button class="nav-tab-btn" data-tab="calc"><span>Calculate</span></button>
+      <button class="nav-tab-btn" data-tab="applied"><span>Applied Listings</span><span class="nav-count" id="cApplied">0</span></button>
+      <button class="nav-tab-btn" data-tab="sales"><span>Sales &amp; Earnings</span></button>
+      <button class="nav-tab-btn" data-tab="profile"><span>Profile</span></button>
+    </aside>
+
+    <main>
+      <div id="verifyNotice" class="notice-banner" data-pending="Your verification document is awaiting admin review. You can browse demands, prepare produce listings and use the calculator now. Buyers see your produce and you can submit yield offers once you are approved."></div>
+
+      <!-- ===== Buyer demands ===== -->
+      <section id="tab-demands" class="tab-panel">
+        <div class="section-header" style="text-align:left; margin-bottom:14px;"><h2>Open Buyer Demands</h2><p>Verified companies looking for crops. Compare their rate with the mandi benchmark, then offer your yield.</p></div>
+        <div class="panel-card"><div class="flex flex-wrap"><input id="demandSearch" class="search-input" type="search" placeholder="Search crop or company…" /><span class="muted small" id="demandCount"></span></div></div>
+        <div id="demandList" class="list"></div>
+      </section>
+
+      <!-- ===== Produce ===== -->
+      <section id="tab-produce" class="tab-panel">
+        <div class="mkt-subbar">
+          <div class="section-header" style="text-align:left; margin:0;"><h2>My Produce Listings</h2><p>Photos, stock and rates that verified buyers see in the marketplace.</p></div>
+          <button class="btn btn-primary btn-sm" data-action="newProduce">＋ List new produce</button>
+        </div>
+        <div id="produceHint" class="alert-msg alert-warning"></div>
+        <div id="produceList" class="produce-grid"></div>
+      </section>
+
+      <!-- ===== Orders ===== -->
+      <section id="tab-orders" class="tab-panel">
+        <div class="section-header" style="text-align:left; margin-bottom:14px;"><h2>Orders &amp; Buyer Requests</h2><p>Direct orders from the marketplace and price / bulk / scheduled requests that need your decision.</p></div>
+        <div class="subtabs" id="orderSubtabs">
+          <button class="subtab-btn active" data-sub="orders">Orders <span id="subOrders"></span></button>
+          <button class="subtab-btn" data-sub="quotes">Requests <span id="subQuotes"></span></button>
+        </div>
+        <div id="orderList" class="list"></div>
+      </section>
+
+      <!-- ===== Calculator ===== -->
+      <section id="tab-calc" class="tab-panel">
+        <div class="panel-card">
+          <div class="section-header" style="text-align:left; margin-bottom:14px;"><h2>Crop Quantity Allocation Calculator</h2><p>Enter your harvest in Kg, Quintals or Tonnes to split it across the best-paying open demands.</p></div>
+          <div id="calcNotice" class="alert-msg"></div>
+          <form id="allocationForm">
+            <div class="grid-4">
+              <div class="form-group"><label for="calcCrop">Crop name *</label><input id="calcCrop" placeholder="e.g. Wheat, Soybean" required /></div>
+              <div class="form-group"><label for="calcCategory">Category</label><select id="calcCategory"></select></div>
+              <div class="form-group"><label for="calcGrade">Quality grade</label><select id="calcGrade"></select></div>
+              <div class="form-group"><label for="calcQualityNotes">Quality notes</label><input id="calcQualityNotes" maxlength="200" placeholder="e.g. moisture 10%" /></div>
+            </div>
+            <div class="grid-4">
+              <div class="form-group"><label for="calcQty">Available quantity *</label><input id="calcQty" type="number" min="0.01" step="0.01" required /></div>
+              <div class="form-group"><label for="calcUnit">Unit</label><select id="calcUnit"><option>Kg</option><option selected>Quintals</option><option>Tonnes</option></select></div>
+            </div>
+            <button type="submit" class="btn btn-primary btn-sm">Calculate best allocation</button>
+          </form>
+          <div id="calcResultBox" class="calc-summary"></div>
+        </div>
+      </section>
+
+      <!-- ===== Applications ===== -->
+      <section id="tab-applied" class="tab-panel">
+        <div class="section-header" style="text-align:left; margin-bottom:14px;"><h2>My Applied Listings</h2><p>Yield offers you made on buyer demands.</p></div>
+        <div id="appList" class="list"></div>
+      </section>
+
+      <!-- ===== Sales ===== -->
+      <section id="tab-sales" class="tab-panel">
+        <div class="section-header" style="text-align:left; margin-bottom:14px;"><h2>Sales &amp; Earnings</h2></div>
+        <div class="grid-4" id="salesMetrics"></div>
+        <div class="panel-card mt16"><h3>Completed sales</h3><div id="salesList" class="list mt12"></div></div>
+        <div class="panel-card"><h3>Reviews received</h3><div id="reviewList" class="mt12"></div></div>
+        <button class="btn btn-primary btn-sm" id="csvBtn">⬇ Download sales, orders &amp; reviews (CSV)</button>
+      </section>
+
+      <!-- ===== Profile ===== -->
+      <section id="tab-profile" class="tab-panel">
+        <div class="section-header" style="text-align:left; margin-bottom:14px;"><h2>My Profile</h2></div>
+        <div class="panel-card">
+          <div id="profAlert" class="alert-msg"></div>
+          <form id="profileForm">
+            <div class="grid-2">
+              <div class="form-group"><label for="profName">Full name</label><input id="profName" maxlength="100" required /></div>
+              <div class="form-group"><label>Email (cannot be changed)</label><input id="profEmail" disabled /></div>
+              <div class="form-group"><label for="profVillage">Village</label><input id="profVillage" maxlength="80" /></div>
+              <div class="form-group"><label for="profDistrict">District</label><input id="profDistrict" maxlength="80" /></div>
+              <div class="form-group"><label for="profLand">Land size (acres)</label><input id="profLand" type="number" min="0" step="0.5" /></div>
+              <div class="form-group"><label for="profCrops">Primary crops (comma-separated)</label><input id="profCrops" /></div>
+              <div class="form-group"><label for="profAddressLine1">Address line</label><input id="profAddressLine1" maxlength="200" /></div>
+              <div class="form-group"><label for="profState">State</label><input id="profState" maxlength="60" /></div>
+              <div class="form-group"><label for="profPincode">Pincode</label><input id="profPincode" maxlength="6" inputmode="numeric" /></div>
+              <div class="form-group"><label for="profCountry">Country</label><input id="profCountry" maxlength="60" /></div>
+            </div>
+            <h3 style="font-size:.95rem; margin:6px 0 10px;">Change password</h3>
+            <div class="grid-2">
+              <div class="form-group"><label for="profNewPwd">New password</label><input id="profNewPwd" type="password" autocomplete="new-password" placeholder="Leave blank to keep current" /></div>
+              <div class="form-group"><label for="profOtp">E-mail code</label>
+                <div class="input-with-btn"><input id="profOtp" maxlength="6" inputmode="numeric" placeholder="6-digit code" /><button type="button" class="send-code-btn" id="profSendOtpBtn">Send Code</button></div></div>
+            </div>
+            <button type="submit" class="btn btn-primary btn-sm" id="profSaveBtn">Save changes</button>
+          </form>
+        </div>
+        <div class="panel-card"><h3 style="margin-bottom:12px;">Verification document</h3><div id="kycMount"></div></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Apply modal -->
+  <div class="modal-backdrop" id="applyModal">
+    <div class="modal-box">
+      <h3>Submit yield offer</h3>
+      <p class="small muted" id="applySummary" style="margin-bottom:12px;"></p>
+      <div id="applyAlert" class="alert-msg"></div>
+      <form id="applyForm">
+        <input type="hidden" id="applyReqId" />
+        <div class="grid-2">
+          <div class="form-group"><label for="applyQty">Quantity you can supply *</label><input id="applyQty" type="number" min="0.01" step="0.01" required /><div class="hint" id="applyUnitHint"></div></div>
+          <div class="form-group"><label for="applyPrice">Your expected rate (₹) *</label><input id="applyPrice" type="number" min="0.01" step="0.01" required /></div>
+          <div class="form-group"><label for="applyDate">Harvest / delivery date *</label><input id="applyDate" type="date" required /></div>
+          <div class="form-group"><label for="applyCategory">Category</label><select id="applyCategory"></select></div>
+          <div class="form-group"><label for="applyGrade">Grade</label><select id="applyGrade"></select></div>
+        </div>
+        <div class="form-group"><label for="applyNotes">Quality notes</label><textarea id="applyNotes" rows="2" maxlength="500" placeholder="Moisture, variety, packaging…"></textarea></div>
+        <div class="modal-actions"><button type="submit" class="btn btn-primary" id="applySubmit">Submit offer</button><button type="button" class="btn btn-outline" data-close="applyModal">Cancel</button></div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Produce modal (create + edit) -->
+  <div class="modal-backdrop" id="produceModal">
+    <div class="modal-box wide">
+      <h3 id="produceModalTitle">List new produce</h3>
+      <div id="produceAlert" class="alert-msg" style="margin-top:10px;"></div>
+      <form id="produceForm">
+        <input type="hidden" id="pId" />
+        <div class="grid-3">
+          <div class="form-group"><label for="pCrop">Crop name *</label><input id="pCrop" maxlength="80" required /></div>
+          <div class="form-group"><label for="pCategory">Category *</label><select id="pCategory" required></select></div>
+          <div class="form-group"><label for="pGrade">Grade *</label><select id="pGrade" required></select></div>
+          <div class="form-group"><label for="pStock">Available stock *</label><input id="pStock" type="number" min="0" step="0.01" required /></div>
+          <div class="form-group"><label for="pUnit">Unit *</label><select id="pUnit"><option>Kg</option><option selected>Quintals</option><option>Tonnes</option></select></div>
+          <div class="form-group"><label for="pPrice">Rate per unit (₹) *</label><input id="pPrice" type="number" min="0.01" step="0.01" required /></div>
+          <div class="form-group"><label for="pDate">Available from</label><input id="pDate" type="date" /></div>
+          <div class="form-group"><label for="pMin">Min order qty *</label><input id="pMin" type="number" min="0" step="0.01" value="1" required /></div>
+          <div class="form-group"><label for="pMax">Max order qty (0 = none)</label><input id="pMax" type="number" min="0" step="0.01" value="0" /></div>
+        </div>
+        <div class="form-group"><label for="pNote">Quality / description</label><textarea id="pNote" rows="2" maxlength="300"></textarea></div>
+        <div class="form-group"><label for="pImages">Photos (up to 4 — JPG, PNG, WEBP; max 5 MB each)</label><input id="pImages" type="file" accept="image/jpeg,image/png,image/webp,image/gif" multiple />
+          <div id="pGallery" class="gallery"></div></div>
+        <div class="modal-actions"><button type="submit" class="btn btn-primary" id="produceSubmit">Save listing</button><button type="button" class="btn btn-outline" data-close="produceModal">Cancel</button></div>
+      </form>
+    </div>
+  </div>
+
+  <script src="js/common.js"></script>
+  <script src="js/farmer.js"></script>
+</body>
+</html>
