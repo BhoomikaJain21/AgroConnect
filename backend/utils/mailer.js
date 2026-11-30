@@ -1,29 +1,35 @@
-const nodemailer = require('nodemailer');
 const config = require('../config');
 
-let transporter = null;
-const smtpConfigured = () => Boolean(config.smtp.user && config.smtp.pass);
+const smtpConfigured = () => Boolean(process.env.EMAIL_API_KEY || (config.smtp && config.smtp.pass));
 
-function getTransporter() {
-  if (!transporter) {
-    transporter = nodemailer.createTransport({
-      host: 'smtp.gmail.com',
-      port: 465,
-      secure: true,
-      auth: { user: config.smtp.user, pass: config.smtp.pass },
-    });
-  }
-  return transporter;
-}
-
-// Returns { sent: boolean }. Never throws, so a mail outage cannot break the API.
 async function sendMail({ to, subject, text }) {
-  if (!smtpConfigured()) {
+  const apiKey = String(process.env.EMAIL_API_KEY || '').trim();
+  if (!apiKey) {
     console.log(`[MAIL not configured] To: ${to} | ${subject} | ${text}`);
     return { sent: false };
   }
+
   try {
-    await getTransporter().sendMail({ from: `"AgroConnect" <${config.smtp.user}>`, to, subject, text });
+    const res = await fetch('https://api.resend.com/emails', {
+      method: 'POST',
+      headers: {
+        Authorization: `Bearer ${apiKey}`,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
+        from: process.env.EMAIL_FROM || 'AgroConnect <onboarding@resend.dev>',
+        to: [to],
+        subject,
+        text,
+      }),
+    });
+
+    if (!res.ok) {
+      const errBody = await res.text();
+      console.log(`[MAIL failed] To: ${to} | HTTP ${res.status}: ${errBody} | ${text}`);
+      return { sent: false };
+    }
+
     return { sent: true };
   } catch (err) {
     console.log(`[MAIL failed] To: ${to} | ${err.message} | ${text}`);
